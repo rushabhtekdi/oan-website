@@ -504,7 +504,8 @@
       "workshop": "WORKSHOP",
       "conference": "CONFERENCE",
       "panel-discussion": "PANEL DISCUSSION",
-      "summit": "SUMMIT"
+      "summit": "SUMMIT",
+      "field-visit": "FIELD VISIT"
     },
     "hero": {
       "eyebrow": "Events",
@@ -513,11 +514,11 @@
       "description": "Discover events, workshops and conversations bringing together innovators, institutions and ecosystem partners to advance open digital agriculture.",
       "imageAlt": "A speaker presenting to farmers seated under a canopy beside a paddy field"
     },
-    "upcoming": {
-      "eyebrow": "UPCOMING EVENTS",
+    "recent": {
+      "eyebrow": "RECENT EVENTS",
       "title": "Explore what’s coming up.",
       "description": "Stay connected with upcoming events, workshops and discussions bringing\ntogether the OpenAgriNet ecosystem.",
-      "linkLabel": "View Details",
+      "linkLabel": "Watch now",
       "action": "View All Events"
     },
     "past": {

@@ -7,7 +7,7 @@ export type EventSummary = {
   // Local date and time, ISO yyyy-mm-ddThh:mm
   date: string;
   category: EventCategory;
-  section: 'upcoming' | 'past';
+  section: 'recent' | 'past';
   // Optional tie-breaker for events in the same section with the same date (lower shows first)
   order?: number;
   summary: string;
