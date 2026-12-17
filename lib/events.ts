@@ -24,7 +24,7 @@ function parse(locale: string, file: string): Event {
   if (!/^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2})?$/.test(date) || Number.isNaN(toDate(date).getTime()))
     fail(file, '"date" must be a real date: yyyy-mm-dd, or "yyyy-mm-ddThh:mm" in quotes');
   if (!eventCategories.includes(data.category)) fail(file, `unknown category "${data.category}" (allowed: ${eventCategories.join(', ')})`);
-  if (data.section !== 'upcoming' && data.section !== 'past') fail(file, '"section" must be upcoming or past');
+  if (data.section !== 'recent' && data.section !== 'past') fail(file, '"section" must be recent or past');
   if (data.type !== 'internal' && data.type !== 'external') fail(file, '"type" must be internal or external');
   if (data.type === 'external' && !/^https:\/\//.test(data.externalUrl ?? '')) fail(file, 'external events need an https "externalUrl"');
   return {
@@ -56,11 +56,11 @@ export function getAllEvents(locale: string): Event[] {
     .map((f) => parse(locale, f));
 }
 
-// Upcoming: soonest first. Past: most recent first. Events on the same date follow their "order" number, then file-name order
-export const getEvents = (locale: string, section: 'upcoming' | 'past') =>
+// Both sections: most recent first. Events on the same date follow their "order" number, then file-name order
+export const getEvents = (locale: string, section: 'recent' | 'past') =>
   getAllEvents(locale)
     .filter((e) => e.section === section)
-    .sort((a, b) => (section === 'upcoming' ? a.date.localeCompare(b.date) : b.date.localeCompare(a.date)) || (a.order ?? 0) - (b.order ?? 0));
+    .sort((a, b) => b.date.localeCompare(a.date) || (a.order ?? 0) - (b.order ?? 0));
 
 export const getEventBySlug = (locale: string, slug: string) => getAllEvents(locale).find((e) => e.slug === slug);
 // Only hosted events with a write-up get a detail page (and a sitemap entry)

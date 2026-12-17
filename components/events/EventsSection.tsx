@@ -8,7 +8,7 @@ import { formatDateTime } from '@/lib/dates';
 import type { EventSummary } from '@/lib/eventTypes';
 
 type Props = {
-  section: 'upcoming' | 'past';
+  section: 'recent' | 'past';
   // Event files from content/events/<locale> (see lib/events.ts)
   items: EventSummary[];
   background?: string;
@@ -20,7 +20,7 @@ type Props = {
   mobilePb: number;
 };
 
-// Upcoming or past events: section header, then one row of event cards with "View All" when there are more
+// Recent or past events: section header, then one row of event cards with "View All" when there are more
 export default async function EventsSection({ section, items, background, pt, pb, mobilePt, mobilePb }: Props) {
   const t = await getTranslations(`Events.${section}`);
   const tCategory = await getTranslations('Events.categories');

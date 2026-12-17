@@ -16,8 +16,8 @@ export default async function EventsPage({ params }: { params: Promise<{ locale:
     <>
       <EventsHero />
       <EventsSection
-        section="upcoming"
-        items={getEvents(locale, 'upcoming').map(toSummary)}
+        section="recent"
+        items={getEvents(locale, 'recent').map(toSummary)}
         background="/images/events-upcoming-bg.png"
         pt={60}
         pb={37}
